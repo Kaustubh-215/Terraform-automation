@@ -1,0 +1,9 @@
+.terraform/
+*.tfstate
+*.tfstate.backup
+*.log
+*.zip
+*.gz
+*.bak
+*.swp
+*.DS_Store
