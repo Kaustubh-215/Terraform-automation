@@ -1,4 +1,4 @@
-region      = "us-west-2"
+region      = "us-east-1"
 aws_profile = "default"
 environment_name    = "hk-dev"
 
@@ -74,7 +74,7 @@ hkdev_us_west_2_props_02_rds_writer_connection_alarm_actions_enabled = true
 #### Props_03 ####
 
 
-enable_props_03_rds_alarm       = true
+enable_props_03_rds_alarm       = false
 props_03_rds_cluster_identifier = "hk-dev-us-west-2-props-03"
 
 props_03_writer_cpu_threshold        = 80
@@ -217,7 +217,7 @@ props_03_rds_reader_connection_alarm_actions_enabled = true
 
 #### SQS push-down-to-slave ####
 
-enable_sqs_push_down_to_slave_alarm = true
+enable_sqs_push_down_to_slave_alarm = false
 sqs_push_down_to_slave_queue_name   = "sqs-push-down-to-slave"
 sqs_push_down_to_slave_visible_threshold            = 500
 sqs_push_down_to_slave_oldest_message_age_threshold  = 400
@@ -263,26 +263,26 @@ sqs_push_down_to_slave_deleted_messages_alarm_actions_enabled  = true
 
 enable_sqs_night_audit_alarm       = true
 sqs_night_audit_queue_name         = "hkdev-sqs-night-audit"
-sqs_night_audit_visible_threshold            = 100
+sqs_night_audit_visible_threshold            = 1
 sqs_night_audit_oldest_message_age_threshold  = 300
-sqs_night_audit_deleted_messages_threshold    = 50
+sqs_night_audit_deleted_messages_threshold    = 3
 
 sqs_night_audit_visible_alarm_config = {
-  period              = 120
-  evaluation_periods  = 2
-  datapoints_to_alarm = 2
-  statistic           = "Sum"
+  period              = 60
+  evaluation_periods  = 1
+  datapoints_to_alarm = 1
+  statistic           = "Average"
 }
 sqs_night_audit_oldest_alarm_config = {
-  period              = 120
-  evaluation_periods  = 2
-  datapoints_to_alarm = 2
-  statistic           = "Sum"
+  period              = 60
+  evaluation_periods  = 1
+  datapoints_to_alarm = 1
+  statistic           = "Average"
 }
 sqs_night_audit_deleted_messages_alarm_config = {
-  period              = 300
-  evaluation_periods  = 2
-  datapoints_to_alarm = 2
+  period              = 60
+  evaluation_periods  = 1
+  datapoints_to_alarm = 1
   statistic           = "Sum"
 }
 
@@ -291,22 +291,22 @@ sqs_night_audit_oldest_message_comparison_operator = "GreaterThanOrEqualToThresh
 sqs_night_audit_deleted_messages_comparison_operator = "LessThanThreshold"
 
 sqs_night_audit_visible_treat_missing_data = "missing"
-sqs_night_audit_oldest_treat_missing_data  = "notBreaching"
-sqs_night_audit_deleted_messages_treat_missing_data  = "notBreaching"
+sqs_night_audit_oldest_treat_missing_data  = "missing"
+sqs_night_audit_deleted_messages_treat_missing_data  = "missing"
 sqs_night_audit_visible_messages_alarm_description  = "Triggers when visible messages exceed threshold for night-audit queue"
 sqs_night_audit_oldest_messages_alarm_description   = "Triggers when oldest message age exceeds threshold for night-audit queue"
 sqs_night_audit_deleted_messages_alarm_description  = "Triggers when deletion rate drops below threshold for night-audit queue"
 enable_sqs_night_audit_visible_messages_alarm  = true
 enable_sqs_night_audit_oldest_messages_alarm   = true
 enable_sqs_night_audit_deleted_messages_alarm  = true
-sqs_night_audit_visible_messages_alarm_actions_enabled  = true
-sqs_night_audit_oldest_messages_alarm_actions_enabled   = true
-sqs_night_audit_deleted_messages_alarm_actions_enabled  = true
+sqs_night_audit_visible_messages_alarm_actions_enabled  = false
+sqs_night_audit_oldest_messages_alarm_actions_enabled   = false
+sqs_night_audit_deleted_messages_alarm_actions_enabled  = false
 
 
 #### SQS Rate Calendar Worker 0783 ####
 
-enable_sqs_rate_calendar_worker_0783_alarm       = true
+enable_sqs_rate_calendar_worker_0783_alarm       = false
 sqs_rate_calendar_worker_0783_queue_name         = "sqs-rate-calendar-worker-0783"
 sqs_rate_calendar_worker_0783_visible_threshold            = 120
 sqs_rate_calendar_worker_0783_oldest_message_age_threshold = 400
@@ -355,7 +355,7 @@ unit = "Count"
 
 #### SQS Rate Calendar Worker 0784 ####
 
-enable_sqs_rate_calendar_worker_0784_alarm       = true
+enable_sqs_rate_calendar_worker_0784_alarm       = false
 sqs_rate_calendar_worker_0784_queue_name         = "sqs-rate-calendar-worker-0784"
 sqs_rate_calendar_worker_0784_visible_threshold            = 1200
 sqs_rate_calendar_worker_0784_oldest_message_age_threshold = 500
@@ -403,7 +403,7 @@ sqs_rate_calendar_worker_0784_deleted_messages_alarm_actions_enabled  = true
 
 # Composite alarm for Queues 0783 and 0784
 
-enable_sqs_composite_alarm_01 = true
+enable_sqs_composite_alarm_01 = false
 sqs_composite_alarm_01_name        = "HK-sqs-rate-calendar-worker | Deletion rate 00 with messages in Queues 01"
 sqs_composite_alarm_01_description = "Composite alarm"
 sqs_composite_alarm_01_actions_enabled = true
@@ -415,7 +415,7 @@ sqs_composite_alarm_01_rule = <<EOT
 EOT
 
 
-enable_sqs_composite_alarm_02 = true
+enable_sqs_composite_alarm_02 = false
 sqs_composite_alarm_02_name        = "HK-sqs-rate-calendar-worker | Deletion rate 00 with messages in Queues 02"
 sqs_composite_alarm_02_description = "Composite alarm"
 sqs_composite_alarm_02_actions_enabled = true
@@ -434,7 +434,7 @@ v4_reports_asg_name = "v4-reports"
 # -------------------------------
 # CPU Alarm
 # -------------------------------
-enable_asg_v4_reports_cpu_alarm = true
+enable_asg_v4_reports_cpu_alarm = false
 v4_reports_asg_cpu_threshold    = 60
 
 v4_reports_asg_cpu_alarm_config = {
@@ -452,7 +452,7 @@ v4_reports_asg_cpu_alarm_actions_enabled = true
 # -------------------------------
 # Desired Capacity Below Alarm
 # -------------------------------
-enable_asg_v4_reports_desired_below_alarm = true
+enable_asg_v4_reports_desired_below_alarm = false
 v4_reports_asg_desired_below_threshold    = 2
 
 v4_reports_asg_desired_below_alarm_config = {
@@ -470,7 +470,7 @@ v4_reports_asg_desired_below_alarm_actions_enabled = true
 # -------------------------------
 # Desired Capacity Above Alarm
 # -------------------------------
-enable_asg_v4_reports_desired_above_alarm = true
+enable_asg_v4_reports_desired_above_alarm = false
 v4_reports_asg_desired_above_threshold    = 3
 
 v4_reports_asg_desired_above_alarm_config = {
@@ -488,8 +488,6 @@ v4_reports_asg_desired_above_alarm_actions_enabled = true
 
 #Alarm actions (empty list but can be populated with ARNs)
 
- asg_alarm_actions = ["arn:aws:sns:us-west-2:891377186976:Alarm-Notifications"]
- rds_alarm_actions = ["arn:aws:sns:us-west-2:891377186976:Alarm-Notifications"]
- sqs_alarm_actions = ["arn:aws:sns:us-west-2:891377186976:Alarm-Notifications"]
-
-
+# asg_alarm_actions = ["arn:aws:sns:us-west-2:891377186976:Alarm-Notifications"]
+# rds_alarm_actions = ["arn:aws:sns:us-west-2:891377186976:Alarm-Notifications"]
+# sqs_alarm_actions = ["arn:aws:sns:us-west-2:891377186976:Alarm-Notifications"]
