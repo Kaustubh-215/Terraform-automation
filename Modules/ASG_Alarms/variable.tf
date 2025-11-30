@@ -1,5 +1,4 @@
 # ASG variables
-// modules/Alarms/variables_asg.tf
 
 variable "type" {
   description = "Alarm type: 'asg_cpu', 'asg_desired_below', 'asg_desired_above'"

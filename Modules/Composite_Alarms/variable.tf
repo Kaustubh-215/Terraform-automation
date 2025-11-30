@@ -1,32 +1,29 @@
-variable "create_composite_alarm" {
-  description = "Whether to create this composite alarm"
+variable "enabled" {
+  description = "Enable or disable this composite alarm resource"
   type        = bool
-  default     = true
 }
 
 variable "composite_alarm_name" {
-  description = "Name of the composite alarm"
+  description = "Name of the CloudWatch composite alarm"
   type        = string
 }
 
 variable "composite_alarm_description" {
-  description = "Description of the composite alarm"
+  description = "Detailed description of the composite alarm's purpose"
   type        = string
-  default     = ""
+}
+
+variable "composite_alarm_actions_enabled" {
+  description = "Whether alarm actions (SNS, etc.) should be triggered when the alarm state changes"
+  type        = bool
 }
 
 variable "composite_alarm_rule" {
-  description = "Composite alarm rule combining metric alarms"
+  description = "Logical expression combining multiple metric alarms (e.g., AND/OR logic)"
   type        = string
 }
 
 variable "alarm_actions" {
-  description = "List of ARNs to notify when composite alarm triggers"
+  description = "List of SNS topic ARNs to notify when the composite alarm is triggered"
   type        = list(string)
-  default     = []
-}
-variable "composite_alarm_actions_enabled" {
-  type        = bool
-  description = "Enable SNS actions for this composite alarm"
-  default     = true
 }

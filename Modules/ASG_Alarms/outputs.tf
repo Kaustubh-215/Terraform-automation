@@ -1,4 +1,3 @@
-// modules/Alarms/outputs_asg.tf
 
 output "asg_cpu_alarm_name" {
   value       = length(aws_cloudwatch_metric_alarm.asg_cpu) > 0 ? aws_cloudwatch_metric_alarm.asg_cpu[0].alarm_name : null
