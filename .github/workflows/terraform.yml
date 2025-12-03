@@ -4,6 +4,9 @@ on:
   push:
     branches:
       - main   # Trigger when changes are merged into main
+    paths:
+      - 'Environments/hk-dev.tfvars'
+      - '.github/workflows/terraform.yml'
 
 jobs:
   terraform:
@@ -15,7 +18,7 @@ jobs:
 
     strategy:
       matrix:
-        env_file: [hk-dev.tfvars]
+        env_file: [Environments/hk-dev.tfvars]
 
     steps:
       - name: Checkout repository
