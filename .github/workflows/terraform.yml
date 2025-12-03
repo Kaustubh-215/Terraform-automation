@@ -28,7 +28,7 @@ jobs:
         uses: hashicorp/setup-terraform@v2
         with:
           terraform_version: 1.9.0   # specify your Terraform version
-      - - name: Configure AWS CLI profile
+      - name: Configure AWS CLI profile
         run: |
           mkdir -p ~/.aws
           echo "[default]" > ~/.aws/credentials
