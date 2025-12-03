@@ -287,7 +287,7 @@ sqs_night_audit_deleted_messages_alarm_config = {
 }
 
 sqs_night_audit_visible_comparison_operator        = "GreaterThanThreshold"
-sqs_night_audit_oldest_message_comparison_operator = "GreaterThanOrEqualToThreshold"
+sqs_night_audit_oldest_message_comparison_operator = "GreaterThanThreshold"
 sqs_night_audit_deleted_messages_comparison_operator = "LessThanThreshold"
 
 sqs_night_audit_visible_treat_missing_data = "missing"
