@@ -265,7 +265,7 @@ enable_sqs_night_audit_alarm       = true
 sqs_night_audit_queue_name         = "hkdev-sqs-night-audit"
 sqs_night_audit_visible_threshold            = 1
 sqs_night_audit_oldest_message_age_threshold  = 200
-sqs_night_audit_deleted_messages_threshold    = 3
+sqs_night_audit_deleted_messages_threshold    = 2
 
 sqs_night_audit_visible_alarm_config = {
   period              = 60
