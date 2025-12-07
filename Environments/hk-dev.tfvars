@@ -276,8 +276,8 @@ sqs_night_audit_deleted_messages_threshold    = 3
 
 sqs_night_audit_visible_alarm_config = {
   period              = 60
-  evaluation_periods  = 1
-  datapoints_to_alarm = 1
+  evaluation_periods  = 2
+  datapoints_to_alarm = 2
   statistic           = "Average"
 }
 sqs_night_audit_oldest_alarm_config = {
