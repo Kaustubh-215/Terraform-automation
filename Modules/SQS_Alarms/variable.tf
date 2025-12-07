@@ -23,6 +23,25 @@ variable "deleted_messages_threshold" {
   default     = null
 }
 
+variable "sqs_visible_alarm_suffix" {
+  description = "Suffix for visible messages alarm"
+  type        = string
+  default     = "-Queue-Visible-Messages"
+}
+
+variable "sqs_oldest_alarm_suffix" {
+  description = "Suffix for oldest message age alarm"
+  type        = string
+  default     = "-Queue-Oldest-Message"
+}
+
+variable "sqs_deleted_alarm_suffix" {
+  description = "Suffix for deleted messages alarm"
+  type        = string
+  default     = "-Queue-00-Deletion-Rate"
+}
+
+
 variable "sqs_visible_alarm_config" {
   description = "SQS visible alarm config"
   type = object({

@@ -1,7 +1,7 @@
 resource "aws_cloudwatch_metric_alarm" "asg_cpu" {
   count = var.type == "asg_cpu" && var.asg_cpu_threshold != null && var.enable_asg_cpu_alarm ? 1 : 0 
 
-  alarm_name          = "${var.alarm_prefix}-CPU"
+  alarm_name          = "${var.alarm_prefix}${var.asg_cpu_alarm_suffix}"
   metric_name         = "CPUUtilization"
   namespace           = "AWS/AutoScaling"
   statistic           = var.asg_cpu_alarm_config.statistic
@@ -23,7 +23,7 @@ resource "aws_cloudwatch_metric_alarm" "asg_cpu" {
 resource "aws_cloudwatch_metric_alarm" "asg_desired_below" {
   count = var.type == "asg_desired_below" && var.asg_desired_below_threshold != null && var.enable_asg_desired_below_alarm ? 1 : 0
 
-  alarm_name          = "${var.alarm_prefix}-Less_than_desired_count"
+  alarm_name          = "${var.alarm_prefix}${var.asg_desired_below_alarm_suffix}"
   metric_name         = "GroupInServiceCapacity"
   namespace           = "AWS/AutoScaling"
   statistic           = var.asg_desired_below_alarm_config.statistic
@@ -45,7 +45,7 @@ resource "aws_cloudwatch_metric_alarm" "asg_desired_below" {
 resource "aws_cloudwatch_metric_alarm" "asg_desired_above" {
   count = var.type == "asg_desired_above" && var.asg_desired_above_threshold != null && var.enable_asg_desired_above_alarm ? 1 : 0
 
-  alarm_name          = "${var.alarm_prefix}-More_than_desired_count"
+  alarm_name          = "${var.alarm_prefix}${var.asg_desired_above_alarm_suffix}"
   metric_name         = "GroupInServiceCapacity"
   namespace           = "AWS/AutoScaling"
   statistic           = var.asg_desired_above_alarm_config.statistic

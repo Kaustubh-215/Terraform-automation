@@ -4,6 +4,9 @@ environment_name    = "hk-dev"
 
 #### RDS WRITER #### 
 
+#rds_cpu_alarm_suffix        = "-CPU"
+#rds_connection_alarm_suffix = "-Connections"
+
 enable_instance_01_rds_alarm       = false
 instance_01_rds_cluster_identifier = "HK-instance-01"
 instance_01_writer_cpu_threshold        = 80
@@ -216,6 +219,10 @@ props_03_rds_reader_connection_alarm_actions_enabled = true
 
 
 #### SQS push-down-to-slave ####
+
+#sqs_visible_alarm_suffix  = "-Visible"
+#sqs_oldest_alarm_suffix   = "-Oldest"
+#sqs_deleted_alarm_suffix  = "-Deleted"
 
 enable_sqs_push_down_to_slave_alarm = false
 sqs_push_down_to_slave_queue_name   = "sqs-push-down-to-slave"
@@ -430,6 +437,10 @@ EOT
 #### ASG v4-reports ####
 
 v4_reports_asg_name = "v4-reports"
+
+#asg_cpu_alarm_suffix          = "-CPU"
+#asg_desired_below_alarm_suffix = "-Below"
+#asg_desired_above_alarm_suffix = "-Above"
 
 # -------------------------------
 # CPU Alarm

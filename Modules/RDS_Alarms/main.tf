@@ -1,6 +1,6 @@
 resource "aws_cloudwatch_metric_alarm" "rds_cpu" {
   count = var.type == "rds" && var.rds_cpu_threshold != null && var.enable_rds_cpu_alarm ? 1 : 0
-  alarm_name          = "${var.alarm_prefix}-CPU"
+  alarm_name          = "${var.alarm_prefix}${var.rds_cpu_alarm_suffix}"
   metric_name         = "CPUUtilization"
   namespace           = "AWS/RDS"
   statistic           = var.rds_cpu_alarm_config.statistic
@@ -20,7 +20,7 @@ resource "aws_cloudwatch_metric_alarm" "rds_cpu" {
 }
 resource "aws_cloudwatch_metric_alarm" "rds_connection" {
   count = var.type == "rds" && var.rds_connection_threshold != null && var.enable_rds_connection_alarm ? 1 : 0
-  alarm_name          = "${var.alarm_prefix}-DB-Connections"
+  alarm_name          = "${var.alarm_prefix}${var.rds_connection_alarm_suffix}"
   metric_name         = "DatabaseConnections"
   namespace           = "AWS/RDS"
   statistic           = var.rds_connection_alarm_config.statistic

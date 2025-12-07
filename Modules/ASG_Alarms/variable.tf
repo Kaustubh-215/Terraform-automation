@@ -16,6 +16,25 @@ variable "asg_name" {
   default     = null
 }
 
+variable "asg_cpu_alarm_suffix" {
+  description = "Suffix for ASG CPU alarm"
+  type        = string
+  default     = "-CPU"
+}
+
+variable "asg_desired_below_alarm_suffix" {
+  description = "Suffix for ASG desired below alarm"
+  type        = string
+  default     = "-Less_than_desired_count"
+}
+
+variable "asg_desired_above_alarm_suffix" {
+  description = "Suffix for ASG desired above alarm"
+  type        = string
+  default     = "-More_than_desired_count"
+}
+
+
 variable "asg_cpu_threshold" {
   description = "ASG CPU threshold"
   type        = number
