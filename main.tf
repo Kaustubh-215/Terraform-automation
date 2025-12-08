@@ -13,7 +13,7 @@ module "instance_01_writer_alarm" {
   type                      = "rds"
   rds_role                  = "WRITER"
   rds_db_cluster_identifier = var.instance_01_rds_cluster_identifier
-  alarm_prefix              = "${var.environment_name}-${var.region}-${var.instance_01_rds_cluster_identifier}-WRITER"
+  alarm_prefix              = "${var.environment_name}-${var.region}-${var.instance_01_rds_display_name}-WRITER"
   rds_cpu_threshold         = var.instance_01_writer_cpu_threshold
   rds_connection_threshold  = var.instance_01_writer_connection_threshold
 
@@ -133,7 +133,7 @@ module "instance_01_reader_alarm" {
   type                      = "rds"
   rds_role                  = "READER"
   rds_db_cluster_identifier = var.instance_01_rds_cluster_identifier
-  alarm_prefix              = "${var.environment_name}-${var.region}-${var.instance_01_rds_cluster_identifier}-READER"
+  alarm_prefix              = "${var.environment_name}-${var.region}-${var.instance_01_rds_display_name}-READER"
   rds_cpu_threshold         = var.instance_01_reader_cpu_threshold
   rds_connection_threshold  = var.instance_01_reader_connection_threshold
 
