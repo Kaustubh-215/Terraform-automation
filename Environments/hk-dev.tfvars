@@ -7,8 +7,9 @@ environment_name    = "hk-dev"
 #rds_cpu_alarm_suffix        = "-CPU"
 #rds_connection_alarm_suffix = "-Connections"
 
-enable_instance_01_rds_alarm       = false
+enable_instance_01_rds_alarm       = true
 instance_01_rds_cluster_identifier = "HK-instance-01"
+instance_01_rds_display_name       = "instance-01"
 instance_01_writer_cpu_threshold        = 80
 instance_01_writer_connection_threshold = 1200
 instance_01_writer_cpu_alarm_config = {
@@ -31,8 +32,8 @@ rds_cpu_alarm_description                         = "Alarm Triggers When CPU uti
 rds_connection_alarm_description                  = "Alarm Triggers When Database connections Exceeds Threshold "
 enable_instance_01_rds_writer_cpu_alarm           = true
 enable_instance_01_rds_writer_connection_alarm    = false
-instance_01_rds_writer_cpu_alarm_actions_enabled              = true
-instance_01_rds_writer_connection_alarm_actions_enabled       = true
+instance_01_rds_writer_cpu_alarm_actions_enabled              = false
+instance_01_rds_writer_connection_alarm_actions_enabled       = false
 
 
 

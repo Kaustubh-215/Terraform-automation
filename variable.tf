@@ -147,6 +147,11 @@ variable "instance_01_rds_cluster_identifier" {
   default     = "Instance_01"
 }
 
+variable "instance_01_rds_display_name" {
+  description = "Clean display name for alarms"
+  type        = string
+  default     = "instance-01"
+}
 
 variable "instance_01_writer_cpu_threshold" {
   type    = number
