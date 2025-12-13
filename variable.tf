@@ -40,6 +40,17 @@ variable "rds_reader_connection_alarm_description" {
   description = "Description for RDS Reader DB Connection alarm"
 }
 
+variable "rds_cpu_alarm_suffix" {
+  description = "Suffix for RDS CPU alarm"
+  type        = string
+  default     = "-CPU"
+}
+
+variable "rds_connection_alarm_suffix" {
+  description = "Suffix for RDS DB connections alarm"
+  type        = string
+  default     = "-Connections"
+}
 
 #### SQS Visible Oldest and Deletion description ####
 
@@ -62,6 +73,42 @@ variable "sqs_deleted_messages_alarm_description" {
 }
 
 
+variable "sqs_visible_alarm_suffix" {
+  description = "Suffix for SQS visible messages alarm"
+  type        = string
+  default     = "-Visible"
+}
+
+variable "sqs_oldest_alarm_suffix" {
+  description = "Suffix for SQS oldest message age alarm"
+  type        = string
+  default     = "-Oldest"
+}
+
+variable "sqs_deleted_alarm_suffix" {
+  description = "Suffix for SQS deleted messages alarm"
+  type        = string
+  default     = "-Deleted"
+}
+
+
+variable "asg_cpu_alarm_suffix" {
+  description = "Suffix for ASG CPU alarm"
+  type        = string
+  default     = "-CPU"
+}
+
+variable "asg_desired_below_alarm_suffix" {
+  description = "Suffix for ASG desired below alarm"
+  type        = string
+  default     = "-Below"
+}
+
+variable "asg_desired_above_alarm_suffix" {
+  description = "Suffix for ASG desired above alarm"
+  type        = string
+  default     = "-Above"
+}
 
 #### Alarms actions
 
@@ -100,6 +147,11 @@ variable "instance_01_rds_cluster_identifier" {
   default     = "Instance_01"
 }
 
+variable "instance_01_rds_display_name" {
+  description = "Clean display name for alarms"
+  type        = string
+  default     = "instance-01"
+}
 
 variable "instance_01_writer_cpu_threshold" {
   type    = number

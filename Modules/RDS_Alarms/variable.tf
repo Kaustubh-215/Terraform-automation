@@ -8,6 +8,19 @@ variable "alarm_prefix" {
   type        = string
 }
 
+variable "rds_cpu_alarm_suffix" {
+  description = "Suffix for RDS CPU alarm"
+  type        = string
+  default     = "-CPU"
+}
+
+variable "rds_connection_alarm_suffix" {
+  description = "Suffix for RDS DB connections alarm"
+  type        = string
+  default     = "-DB-Connections"
+}
+
+
 # RDS variables
 variable "rds_role" {
   description = "RDS role: WRITER or READER"

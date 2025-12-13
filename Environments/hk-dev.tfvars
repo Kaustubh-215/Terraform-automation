@@ -4,8 +4,12 @@ environment_name    = "hk-dev"
 
 #### RDS WRITER #### 
 
-enable_instance_01_rds_alarm       = false
+#rds_cpu_alarm_suffix        = "-CPU"
+#rds_connection_alarm_suffix = "-Connections"
+
+enable_instance_01_rds_alarm       = true
 instance_01_rds_cluster_identifier = "HK-instance-01"
+instance_01_rds_display_name       = "instance-01"
 instance_01_writer_cpu_threshold        = 80
 instance_01_writer_connection_threshold = 1200
 instance_01_writer_cpu_alarm_config = {
@@ -28,8 +32,8 @@ rds_cpu_alarm_description                         = "Alarm Triggers When CPU uti
 rds_connection_alarm_description                  = "Alarm Triggers When Database connections Exceeds Threshold "
 enable_instance_01_rds_writer_cpu_alarm           = true
 enable_instance_01_rds_writer_connection_alarm    = false
-instance_01_rds_writer_cpu_alarm_actions_enabled              = true
-instance_01_rds_writer_connection_alarm_actions_enabled       = true
+instance_01_rds_writer_cpu_alarm_actions_enabled              = false
+instance_01_rds_writer_connection_alarm_actions_enabled       = false
 
 
 
@@ -217,6 +221,10 @@ props_03_rds_reader_connection_alarm_actions_enabled = true
 
 #### SQS push-down-to-slave ####
 
+#sqs_visible_alarm_suffix  = "-Visible"
+#sqs_oldest_alarm_suffix   = "-Oldest"
+#sqs_deleted_alarm_suffix  = "-Deleted"
+
 enable_sqs_push_down_to_slave_alarm = false
 sqs_push_down_to_slave_queue_name   = "sqs-push-down-to-slave"
 sqs_push_down_to_slave_visible_threshold            = 500
@@ -266,17 +274,19 @@ sqs_night_audit_queue_name         = "hkdev-sqs-night-audit"
 sqs_night_audit_visible_threshold            = 1
 sqs_night_audit_oldest_message_age_threshold  = 500
 sqs_night_audit_deleted_messages_threshold    = 2
+sqs_night_audit_oldest_message_age_threshold  = 400
+sqs_night_audit_deleted_messages_threshold    = 3
 
 sqs_night_audit_visible_alarm_config = {
   period              = 60
-  evaluation_periods  = 1
-  datapoints_to_alarm = 1
+  evaluation_periods  = 5
+  datapoints_to_alarm = 5
   statistic           = "Average"
 }
 sqs_night_audit_oldest_alarm_config = {
   period              = 60
-  evaluation_periods  = 1
-  datapoints_to_alarm = 1
+  evaluation_periods  = 2
+  datapoints_to_alarm = 2
   statistic           = "Average"
 }
 sqs_night_audit_deleted_messages_alarm_config = {
@@ -287,7 +297,7 @@ sqs_night_audit_deleted_messages_alarm_config = {
 }
 
 sqs_night_audit_visible_comparison_operator        = "GreaterThanThreshold"
-sqs_night_audit_oldest_message_comparison_operator = "GreaterThanOrEqualToThreshold"
+sqs_night_audit_oldest_message_comparison_operator = "GreaterThanThreshold"
 sqs_night_audit_deleted_messages_comparison_operator = "LessThanThreshold"
 
 sqs_night_audit_visible_treat_missing_data = "missing"
@@ -430,6 +440,10 @@ EOT
 #### ASG v4-reports ####
 
 v4_reports_asg_name = "v4-reports"
+
+#asg_cpu_alarm_suffix          = "-CPU"
+#asg_desired_below_alarm_suffix = "-Below"
+#asg_desired_above_alarm_suffix = "-Above"
 
 # -------------------------------
 # CPU Alarm
