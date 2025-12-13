@@ -40,7 +40,6 @@ variable "rds_reader_connection_alarm_description" {
   description = "Description for RDS Reader DB Connection alarm"
 }
 
-
 #### SQS Visible Oldest and Deletion description ####
 
 variable "sqs_visible_messages_alarm_description" {
