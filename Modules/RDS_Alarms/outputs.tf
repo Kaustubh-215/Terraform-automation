@@ -1,9 +1,21 @@
+# CPU Alarm Outputs
 output "rds_cpu_alarm_name" {
-  value       = length(aws_cloudwatch_metric_alarm.rds_cpu) > 0 ? aws_cloudwatch_metric_alarm.rds_cpu[0].alarm_name : null
-  description = "RDS CPU alarm name"
+  description = "Name of the RDS CPU alarm"
+  value       = try(aws_cloudwatch_metric_alarm.rds_cpu[0].alarm_name, null)
 }
 
+output "rds_cpu_alarm_arn" {
+  description = "ARN of the RDS CPU alarm"
+  value       = try(aws_cloudwatch_metric_alarm.rds_cpu[0].arn, null)
+}
+
+# Connection Alarm Outputs
 output "rds_connection_alarm_name" {
-  value       = length(aws_cloudwatch_metric_alarm.rds_connection) > 0 ? aws_cloudwatch_metric_alarm.rds_connection[0].alarm_name : null
-  description = "RDS Connection alarm name"
+  description = "Name of the RDS DB connections alarm"
+  value       = try(aws_cloudwatch_metric_alarm.rds_connection[0].alarm_name, null)
+}
+
+output "rds_connection_alarm_arn" {
+  description = "ARN of the RDS DB connections alarm"
+  value       = try(aws_cloudwatch_metric_alarm.rds_connection[0].arn, null)
 }

@@ -1,6 +1,7 @@
 resource "aws_cloudwatch_metric_alarm" "rds_cpu" {
-  count = var.type == "rds" && var.rds_cpu_threshold != null && var.enable_rds_cpu_alarm ? 1 : 0
-  alarm_name          = "${var.alarm_prefix}${var.rds_cpu_alarm_suffix}"
+  count = var.type == "rds" && var.enable_rds_cpu_alarm ? 1 : 0
+
+  alarm_name          = "${var.alarm_prefix}-CPU"
   metric_name         = "CPUUtilization"
   namespace           = "AWS/RDS"
   statistic           = var.rds_cpu_alarm_config.statistic
@@ -11,16 +12,21 @@ resource "aws_cloudwatch_metric_alarm" "rds_cpu" {
   comparison_operator = var.rds_cpu_comparison_operator
   treat_missing_data  = var.rds_cpu_treat_missing_data
   alarm_actions       = var.alarm_actions
-  actions_enabled     = var.rds_cpu_alarm_actions_enabled  
+  actions_enabled     = var.rds_cpu_alarm_actions_enabled
   alarm_description   = var.rds_cpu_alarm_description
+
   dimensions = {
     DBClusterIdentifier = var.rds_db_cluster_identifier
     Role                = var.rds_role
   }
+
+  tags = var.tags
 }
+
 resource "aws_cloudwatch_metric_alarm" "rds_connection" {
-  count = var.type == "rds" && var.rds_connection_threshold != null && var.enable_rds_connection_alarm ? 1 : 0
-  alarm_name          = "${var.alarm_prefix}${var.rds_connection_alarm_suffix}"
+  count = var.type == "rds" && var.enable_rds_connection_alarm ? 1 : 0
+
+  alarm_name          = "${var.alarm_prefix}-DB-Connections"
   metric_name         = "DatabaseConnections"
   namespace           = "AWS/RDS"
   statistic           = var.rds_connection_alarm_config.statistic
@@ -33,8 +39,11 @@ resource "aws_cloudwatch_metric_alarm" "rds_connection" {
   alarm_actions       = var.alarm_actions
   actions_enabled     = var.rds_connection_alarm_actions_enabled
   alarm_description   = var.rds_connection_alarm_description
+
   dimensions = {
     DBClusterIdentifier = var.rds_db_cluster_identifier
     Role                = var.rds_role
   }
+
+  tags = var.tags
 }
