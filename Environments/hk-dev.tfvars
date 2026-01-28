@@ -19,7 +19,7 @@ west_instance = {
       rds_cpu_treat_missing_data        = "missing"
       rds_cpu_comparison_operator       = "GreaterThanOrEqualToThreshold"
       rds_cpu_alarm_description         = "CPU alarm for West_instance_01 writer"
-      enable_rds_cpu_alarm              = true
+      enable_rds_cpu_alarm              = false
       rds_cpu_alarm_actions_enabled     = true
 
       rds_connection_threshold          = 1700
@@ -32,7 +32,7 @@ west_instance = {
       rds_connection_treat_missing_data = "notBreaching"
       rds_connection_comparison_operator= "GreaterThanOrEqualToThreshold"
       rds_connection_alarm_description  = "Connection alarm for West_instance_01 writer"
-      enable_rds_connection_alarm       = true
+      enable_rds_connection_alarm       = false
       rds_connection_alarm_actions_enabled = true
     }
 
@@ -50,7 +50,7 @@ reader = {
       rds_cpu_treat_missing_data        = "missing"
       rds_cpu_comparison_operator       = "GreaterThanThreshold"
       rds_cpu_alarm_description         = "CPU alarm for West_instance_01 reader"
-      enable_rds_cpu_alarm              = true
+      enable_rds_cpu_alarm              = false
       rds_cpu_alarm_actions_enabled     = true
 
       rds_connection_threshold          = 1600
@@ -63,7 +63,7 @@ reader = {
       rds_connection_treat_missing_data = "notBreaching"
       rds_connection_comparison_operator= "GreaterThanThreshold"
       rds_connection_alarm_description  = "Connection alarm for West_instance_01 reader"
-      enable_rds_connection_alarm       = true
+      enable_rds_connection_alarm       = false
       rds_connection_alarm_actions_enabled = true
     }
   }
