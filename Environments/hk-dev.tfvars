@@ -77,7 +77,7 @@ sqs_queues = {
 
     math = {
       enabled     = true
-      expression  = "IF((m1 > 1) + (m2 < 1) >= 2, 1, 0)"
+      expression  = "IF((m1 > 300) + (m2 < 1) >= 2, 1, 0)"
       label       = "Expression 01"
       description = "Triggers when visible backlog high and deletion low"
       metrics = {
