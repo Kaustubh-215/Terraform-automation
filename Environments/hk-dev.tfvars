@@ -19,7 +19,7 @@ west_instance = {
       rds_cpu_treat_missing_data        = "missing"
       rds_cpu_comparison_operator       = "GreaterThanOrEqualToThreshold"
       rds_cpu_alarm_description         = "CPU alarm for West_instance_01 writer"
-      enable_rds_cpu_alarm              = false
+      enable_rds_cpu_alarm              = true     
       rds_cpu_alarm_actions_enabled     = true
 
       rds_connection_threshold          = 1700
@@ -50,7 +50,7 @@ reader = {
       rds_cpu_treat_missing_data        = "missing"
       rds_cpu_comparison_operator       = "GreaterThanThreshold"
       rds_cpu_alarm_description         = "CPU alarm for West_instance_01 reader"
-      enable_rds_cpu_alarm              = false
+      enable_rds_cpu_alarm              = true
       rds_cpu_alarm_actions_enabled     = true
 
       rds_connection_threshold          = 1600
