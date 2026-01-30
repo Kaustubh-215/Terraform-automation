@@ -1,65 +1,74 @@
+#### ASG CPU Alarm ####
 resource "aws_cloudwatch_metric_alarm" "asg_cpu" {
-  count = var.type == "asg_cpu" && var.asg_cpu_threshold != null && var.enable_asg_cpu_alarm ? 1 : 0 
+  count = var.asg_config.enable_cpu_alarm ? 1 : 0
 
-  alarm_name          = "${var.alarm_prefix}${var.asg_cpu_alarm_suffix}"
+  alarm_name          = "${var.environment_name}-${var.asg_config.asg_name}-CPU"
   metric_name         = "CPUUtilization"
-  namespace           = "AWS/AutoScaling"
-  statistic           = var.asg_cpu_alarm_config.statistic
-  period              = var.asg_cpu_alarm_config.period
-  evaluation_periods  = var.asg_cpu_alarm_config.evaluation_periods
-  datapoints_to_alarm = var.asg_cpu_alarm_config.datapoints_to_alarm
-  threshold           = var.asg_cpu_threshold
-  comparison_operator = var.asg_cpu_comparison_operator
-  treat_missing_data  = var.asg_cpu_treat_missing_data
+  namespace           = "AWS/EC2"
+  statistic           = var.asg_config.cpu_alarm_config.statistic
+  period              = var.asg_config.cpu_alarm_config.period
+  evaluation_periods  = var.asg_config.cpu_alarm_config.evaluation_periods
+  datapoints_to_alarm = var.asg_config.cpu_alarm_config.datapoints_to_alarm
+  threshold           = var.asg_config.cpu_threshold
+  comparison_operator = var.asg_config.cpu_comparison_operator
+  treat_missing_data  = var.asg_config.cpu_treat_missing_data
   alarm_actions       = var.alarm_actions
-  alarm_description   = var.asg_cpu_alarm_description
-  actions_enabled = var.asg_cpu_alarm_actions_enabled
+  actions_enabled     = var.asg_config.cpu_alarm_actions_enabled
+  alarm_description   = var.asg_config.cpu_alarm_description
 
   dimensions = {
-    AutoScalingGroupName = var.asg_name
+    AutoScalingGroupName = var.asg_config.asg_name
   }
+
+  tags = var.tags
 }
 
-resource "aws_cloudwatch_metric_alarm" "asg_desired_below" {
-  count = var.type == "asg_desired_below" && var.asg_desired_below_threshold != null && var.enable_asg_desired_below_alarm ? 1 : 0
+#### ASG More Than Desired Count Alarm ####
+resource "aws_cloudwatch_metric_alarm" "asg_more_than_desired" {
+  count = var.asg_config.enable_more_than_desired_alarm ? 1 : 0
 
-  alarm_name          = "${var.alarm_prefix}${var.asg_desired_below_alarm_suffix}"
-  metric_name         = "GroupInServiceCapacity"
+  alarm_name          = "${var.environment_name}-${var.asg_config.asg_name}-MoreThanDesired"
+  metric_name         = "GroupInServiceInstances"
   namespace           = "AWS/AutoScaling"
-  statistic           = var.asg_desired_below_alarm_config.statistic
-  period              = var.asg_desired_below_alarm_config.period
-  evaluation_periods  = var.asg_desired_below_alarm_config.evaluation_periods
-  datapoints_to_alarm = var.asg_desired_below_alarm_config.datapoints_to_alarm
-  threshold           = var.asg_desired_below_threshold
-  comparison_operator = var.asg_desired_below_comparison_operator
-  treat_missing_data  = var.asg_desired_below_treat_missing_data
+  statistic           = var.asg_config.more_than_desired_alarm_config.statistic
+  period              = var.asg_config.more_than_desired_alarm_config.period
+  evaluation_periods  = var.asg_config.more_than_desired_alarm_config.evaluation_periods
+  datapoints_to_alarm = var.asg_config.more_than_desired_alarm_config.datapoints_to_alarm
+  threshold           = var.asg_config.more_than_desired_threshold
+  comparison_operator = var.asg_config.more_than_desired_comparison_operator
+  treat_missing_data  = var.asg_config.more_than_desired_treat_missing_data
   alarm_actions       = var.alarm_actions
-  alarm_description = var.asg_desired_below_alarm_description
-  actions_enabled = var.asg_desired_below_alarm_actions_enabled
+  actions_enabled     = var.asg_config.more_than_desired_alarm_actions_enabled
+  alarm_description   = var.asg_config.more_than_desired_alarm_description
 
   dimensions = {
-    AutoScalingGroupName = var.asg_name
+    AutoScalingGroupName = var.asg_config.asg_name
   }
+
+  tags = var.tags
 }
 
-resource "aws_cloudwatch_metric_alarm" "asg_desired_above" {
-  count = var.type == "asg_desired_above" && var.asg_desired_above_threshold != null && var.enable_asg_desired_above_alarm ? 1 : 0
+#### ASG Less Than Desired Count Alarm ####
+resource "aws_cloudwatch_metric_alarm" "asg_less_than_desired" {
+  count = var.asg_config.enable_less_than_desired_alarm ? 1 : 0
 
-  alarm_name          = "${var.alarm_prefix}${var.asg_desired_above_alarm_suffix}"
-  metric_name         = "GroupInServiceCapacity"
+  alarm_name          = "${var.environment_name}-${var.asg_config.asg_name}-LessThanDesired"
+  metric_name         = "GroupInServiceInstances"
   namespace           = "AWS/AutoScaling"
-  statistic           = var.asg_desired_above_alarm_config.statistic
-  period              = var.asg_desired_above_alarm_config.period
-  evaluation_periods  = var.asg_desired_above_alarm_config.evaluation_periods
-  datapoints_to_alarm = var.asg_desired_above_alarm_config.datapoints_to_alarm
-  threshold           = var.asg_desired_above_threshold
-  comparison_operator = var.asg_desired_above_comparison_operator
-  treat_missing_data  = var.asg_desired_above_treat_missing_data
+  statistic           = var.asg_config.less_than_desired_alarm_config.statistic
+  period              = var.asg_config.less_than_desired_alarm_config.period
+  evaluation_periods  = var.asg_config.less_than_desired_alarm_config.evaluation_periods
+  datapoints_to_alarm = var.asg_config.less_than_desired_alarm_config.datapoints_to_alarm
+  threshold           = var.asg_config.less_than_desired_threshold
+  comparison_operator = var.asg_config.less_than_desired_comparison_operator
+  treat_missing_data  = var.asg_config.less_than_desired_treat_missing_data
   alarm_actions       = var.alarm_actions
-  alarm_description = var.asg_desired_above_alarm_description
-  actions_enabled = var.asg_desired_above_alarm_actions_enabled
+  actions_enabled     = var.asg_config.less_than_desired_alarm_actions_enabled
+  alarm_description   = var.asg_config.less_than_desired_alarm_description
 
   dimensions = {
-    AutoScalingGroupName = var.asg_name
+    AutoScalingGroupName = var.asg_config.asg_name
   }
+
+  tags = var.tags
 }

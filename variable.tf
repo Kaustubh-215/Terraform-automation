@@ -32,7 +32,14 @@ variable "rds_alarm_actions" {
   default     = []
 }
 
-variable "west_instance" {
+
+variable "asg_alarm_actions" {
+  description = "List of alarm action ARNs"
+  type        = list(string)
+  default     = []
+}
+
+variable "rds_clusters" {
   description = "All RDS cluster configs for west region"
   type = map(object({
     writer = object({
@@ -129,5 +136,53 @@ variable "sqs_queues" {
         actions_enabled     = bool
       })
     })
+  }))
+}
+
+
+
+variable "asg_groups" {
+  description = "Map of ASG configs"
+  type = map(object({
+    asg_name = string
+
+    cpu_threshold = number
+    cpu_alarm_config = object({
+      period              = number
+      evaluation_periods  = number
+      datapoints_to_alarm = number
+      statistic           = string
+    })
+    cpu_comparison_operator   = string
+    cpu_treat_missing_data    = string
+    cpu_alarm_description     = string
+    enable_cpu_alarm          = bool
+    cpu_alarm_actions_enabled = bool
+
+    more_than_desired_threshold = number
+    more_than_desired_alarm_config = object({
+      period              = number
+      evaluation_periods  = number
+      datapoints_to_alarm = number
+      statistic           = string
+    })
+    more_than_desired_comparison_operator   = string
+    more_than_desired_treat_missing_data    = string
+    more_than_desired_alarm_description     = string
+    enable_more_than_desired_alarm          = bool
+    more_than_desired_alarm_actions_enabled = bool
+
+    less_than_desired_threshold = number
+    less_than_desired_alarm_config = object({
+      period              = number
+      evaluation_periods  = number
+      datapoints_to_alarm = number
+      statistic           = string
+    })
+    less_than_desired_comparison_operator   = string
+    less_than_desired_treat_missing_data    = string
+    less_than_desired_alarm_description     = string
+    enable_less_than_desired_alarm          = bool
+    less_than_desired_alarm_actions_enabled = bool
   }))
 }

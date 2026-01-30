@@ -1,7 +1,7 @@
 #### RDS Alarms ####
 
 module "rds_alarms" {
-  for_each         = var.west_instance
+  for_each         = var.rds_clusters
   source           = "./Modules/RDS_Alarms"
   instance_config  = each.value
   environment_name = var.environment_name
@@ -23,6 +23,16 @@ module "sqs_alarms" {
 
 
 
+#### ASG Alarms ####
+
+module "asg_alarms" {
+  for_each         = var.asg_groups
+  source           = "./Modules/ASG_Alarms"
+  asg_config       = each.value
+  environment_name = var.environment_name
+  alarm_actions    = var.asg_alarm_actions
+  tags             = var.tags
+}
 
 
 

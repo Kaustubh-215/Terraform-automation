@@ -1,177 +1,61 @@
-# ASG variables
-
-variable "type" {
-  description = "Alarm type: 'asg_cpu', 'asg_desired_below', 'asg_desired_above'"
+variable "environment_name" {
   type        = string
-}
-
-variable "alarm_prefix" {
-  description = "Alarm name prefix (e.g., env-region-asgname)"
-  type        = string
-}
-
-variable "asg_name" {
-  description = "Auto Scaling Group name"
-  type        = string
-  default     = null
-}
-
-variable "asg_cpu_alarm_suffix" {
-  description = "Suffix for ASG CPU alarm"
-  type        = string
-  default     = "-CPU"
-}
-
-variable "asg_desired_below_alarm_suffix" {
-  description = "Suffix for ASG desired below alarm"
-  type        = string
-  default     = "-Less_than_desired_count"
-}
-
-variable "asg_desired_above_alarm_suffix" {
-  description = "Suffix for ASG desired above alarm"
-  type        = string
-  default     = "-More_than_desired_count"
-}
-
-
-variable "asg_cpu_threshold" {
-  description = "ASG CPU threshold"
-  type        = number
-  default     = null
-}
-
-variable "asg_cpu_alarm_config" {
-  description = "ASG CPU alarm config"
-  type = object({
-    period              = number
-    evaluation_periods  = number
-    datapoints_to_alarm = number
-    statistic           = string
-  })
-  default = null
-}
-
-variable "asg_cpu_comparison_operator" {
-  description = "ASG CPU comparison operator"
-  type        = string
-  default     = null
-}
-
-variable "asg_cpu_treat_missing_data" {
-  description = "ASG CPU treat missing data"
-  type        = string
-  default     = null
-}
-
-variable "asg_desired_below_threshold" {
-  description = "ASG Desired Below threshold"
-  type        = number
-  default     = null
-}
-
-variable "asg_desired_below_alarm_config" {
-  description = "ASG Desired Below alarm config"
-  type = object({
-    period              = number
-    evaluation_periods  = number
-    datapoints_to_alarm = number
-    statistic           = string
-  })
-  default = null
-}
-
-variable "asg_desired_below_comparison_operator" {
-  description = "ASG Desired Below comparison operator"
-  type        = string
-  default     = null
-}
-
-variable "asg_desired_below_treat_missing_data" {
-  description = "ASG Desired Below treat missing data"
-  type        = string
-  default     = null
-}
-
-variable "asg_desired_above_threshold" {
-  description = "ASG Desired Above threshold"
-  type        = number
-  default     = null
-}
-
-variable "asg_desired_above_alarm_config" {
-  description = "ASG Desired Above alarm config"
-  type = object({
-    period              = number
-    evaluation_periods  = number
-    datapoints_to_alarm = number
-    statistic           = string
-  })
-  default = null
-}
-
-variable "asg_desired_above_comparison_operator" {
-  description = "ASG Desired Above comparison operator"
-  type        = string
-  default     = null
-}
-
-variable "asg_desired_above_treat_missing_data" {
-  description = "ASG Desired Above treat missing data"
-  type        = string
-  default     = null
+  description = "Environment name prefix"
 }
 
 variable "alarm_actions" {
-  description = "List of alarm action ARNs"
   type        = list(string)
-  default     = []
-}
-variable "asg_cpu_alarm_description" {
-  type        = string
-  default     = null
+  description = "List of alarm action ARNs"
 }
 
-variable "asg_desired_below_alarm_description" {
-  type        = string
-  default     = null
+variable "tags" {
+  type        = map(string)
+  description = "Additional tags to apply to alarms"
+  default     = {}
 }
 
-variable "asg_desired_above_alarm_description" {
-  type        = string
-  default     = null
-}
-variable "enable_asg_cpu_alarm" {
-  type        = bool
-  description = "Enable CPU alarm for this ASG"
-  default     = true
-}
+variable "asg_config" {
+  description = "ASG alarm configuration"
+  type = object({
+    asg_name = string
 
-variable "enable_asg_desired_below_alarm" {
-  type        = bool
-  description = "Enable desired below alarm for this ASG"
-  default     = true
-}
+    cpu_threshold = number
+    cpu_alarm_config = object({
+      period              = number
+      evaluation_periods  = number
+      datapoints_to_alarm = number
+      statistic           = string
+    })
+    cpu_comparison_operator   = string
+    cpu_treat_missing_data    = string
+    cpu_alarm_description     = string
+    enable_cpu_alarm          = bool
+    cpu_alarm_actions_enabled = bool
 
-variable "enable_asg_desired_above_alarm" {
-  type        = bool
-  description = "Enable desired above alarm for this ASG"
-  default     = true
-}
-variable "asg_cpu_alarm_actions_enabled" {
-  type        = bool
-  description = "Enable SNS actions for ASG CPU alarm"
-  default     = true
-}
+    more_than_desired_threshold = number
+    more_than_desired_alarm_config = object({
+      period              = number
+      evaluation_periods  = number
+      datapoints_to_alarm = number
+      statistic           = string
+    })
+    more_than_desired_comparison_operator   = string
+    more_than_desired_treat_missing_data    = string
+    more_than_desired_alarm_description     = string
+    enable_more_than_desired_alarm          = bool
+    more_than_desired_alarm_actions_enabled = bool
 
-variable "asg_desired_below_alarm_actions_enabled" {
-  type        = bool
-  description = "Enable SNS actions for ASG desired below alarm"
-  default     = true
-}
-
-variable "asg_desired_above_alarm_actions_enabled" {
-  type        = bool
-  description = "Enable SNS actions for ASG desired above alarm"
-  default     = true
+    less_than_desired_threshold = number
+    less_than_desired_alarm_config = object({
+      period              = number
+      evaluation_periods  = number
+      datapoints_to_alarm = number
+      statistic           = string
+    })
+    less_than_desired_comparison_operator   = string
+    less_than_desired_treat_missing_data    = string
+    less_than_desired_alarm_description     = string
+    enable_less_than_desired_alarm          = bool
+    less_than_desired_alarm_actions_enabled = bool
+  })
 }
