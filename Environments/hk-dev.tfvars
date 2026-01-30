@@ -4,7 +4,7 @@ environment_name = "hk-dev"
 
 
 
-west_instance = {
+rds_clusters = {
   West_instance_01 = {
     writer = {
       rds_role                  = "WRITER"
@@ -19,7 +19,7 @@ west_instance = {
       rds_cpu_treat_missing_data        = "missing"
       rds_cpu_comparison_operator       = "GreaterThanOrEqualToThreshold"
       rds_cpu_alarm_description         = "CPU alarm for West_instance_01 writer"
-      enable_rds_cpu_alarm              = false
+      enable_rds_cpu_alarm              = true     
       rds_cpu_alarm_actions_enabled     = true
 
       rds_connection_threshold          = 1700
@@ -50,7 +50,7 @@ reader = {
       rds_cpu_treat_missing_data        = "missing"
       rds_cpu_comparison_operator       = "GreaterThanThreshold"
       rds_cpu_alarm_description         = "CPU alarm for West_instance_01 reader"
-      enable_rds_cpu_alarm              = false
+      enable_rds_cpu_alarm              = true
       rds_cpu_alarm_actions_enabled     = true
 
       rds_connection_threshold          = 1600
@@ -149,5 +149,56 @@ sqs_queues = {
 }
 
 
+#### ASG Groups ####
+
+asg_groups = {
+  v4_reports = {
+    asg_name = "v4_reports"
+
+    # CPU Alarm
+    cpu_threshold = 75
+    cpu_alarm_config = {
+      period              = 300
+      evaluation_periods  = 2
+      datapoints_to_alarm = 2
+      statistic           = "Average"
+    }
+    cpu_comparison_operator   = "GreaterThanOrEqualToThreshold"
+    cpu_treat_missing_data    = "missing"
+    cpu_alarm_description     = "CPU utilization alarm for v4_reports ASG"
+    enable_cpu_alarm          = true
+    cpu_alarm_actions_enabled = true
+
+    # More Than Desired Count Alarm
+    more_than_desired_threshold = 1
+    more_than_desired_alarm_config = {
+      period              = 300
+      evaluation_periods  = 1
+      datapoints_to_alarm = 1
+      statistic           = "Average"
+    }
+    more_than_desired_comparison_operator   = "GreaterThanThreshold"
+    more_than_desired_treat_missing_data    = "breaching"
+    more_than_desired_alarm_description     = "ASG v4_reports has more instances than desired"
+    enable_more_than_desired_alarm          = true
+    more_than_desired_alarm_actions_enabled = true
+
+    # Less Than Desired Count Alarm
+    less_than_desired_threshold = 1
+    less_than_desired_alarm_config = {
+      period              = 300
+      evaluation_periods  = 1
+      datapoints_to_alarm = 1
+      statistic           = "Average"
+    }
+    less_than_desired_comparison_operator   = "LessThanThreshold"
+    less_than_desired_treat_missing_data    = "breaching"
+    less_than_desired_alarm_description     = "ASG v4_reports has fewer instances than desired"
+    enable_less_than_desired_alarm          = true
+    less_than_desired_alarm_actions_enabled = true
+  }
+}
+
 sqs_alarm_actions = ["arn:aws:sns:us-east-1:123456789012:Alarm-Notifications"]
 rds_alarm_actions = ["arn:aws:sns:us-east-1:123456789012:Alarm-Notifications"]
+asg_alarm_actions = ["arn:aws:sns:us-east-1:123456789012:Alarm-Notifications"]
