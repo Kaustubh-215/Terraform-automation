@@ -78,7 +78,7 @@ sqs_queues = {
     math = {
       enabled     = true
       expression  = "IF((m1 > 300) + (m2 < 1) >= 2, 1, 0)"
-      label       = "Expression 01"
+      label       = "night audit"
       description = "Triggers when visible backlog high and deletion low"
       metrics = {
         m1 = {
@@ -115,7 +115,7 @@ sqs_queues = {
     math = {
       enabled    = true
       expression = "IF((m1 > 1) + (m2 < 1) >= 2, 1, 0)"
-      label      = "Expression 02"
+      label      = "push-down-to-slave"
       description = "Triggers when visible backlog is high and deletions are low for push-down-to-slave queue"
 
       metrics = {
