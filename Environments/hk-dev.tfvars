@@ -77,8 +77,8 @@ sqs_queues = {
 
     math = {
       enabled     = true
-      expression  = "IF((m1 > 300) + (m2 < 1) >= 2, 1, 0)"
-      label       = "Expression 01"
+      expression  = "IF((m1 > 400) + (m2 < 1) >= 2, 1, 0)"
+      label       = "night audit"
       description = "Triggers when visible backlog high and deletion low"
       metrics = {
         m1 = {
@@ -114,8 +114,8 @@ sqs_queues = {
 
     math = {
       enabled    = true
-      expression = "IF((m1 > 1) + (m2 < 1) >= 2, 1, 0)"
-      label      = "Expression 02"
+      expression = "IF((m1 > 400) + (m2 < 1) >= 2, 1, 0)"
+      label      = "push-down-to-slave"
       description = "Triggers when visible backlog is high and deletions are low for push-down-to-slave queue"
 
       metrics = {
@@ -156,7 +156,7 @@ asg_groups = {
     asg_name = "v4_reports"
 
     # CPU Alarm
-    cpu_threshold = 75
+    cpu_threshold = 50
     cpu_alarm_config = {
       period              = 300
       evaluation_periods  = 2
