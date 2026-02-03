@@ -70,6 +70,70 @@ reader = {
 }
 
 
+hkdev-master = {
+    writer = {
+      rds_role                  = "WRITER"
+      rds_db_cluster_identifier = "hkdev-master"
+      rds_cpu_threshold         = 70
+      rds_cpu_alarm_config = {
+        period              = 300
+        evaluation_periods  = 2
+        datapoints_to_alarm = 2
+        statistic           = "Average"
+      }
+      rds_cpu_treat_missing_data        = "missing"
+      rds_cpu_comparison_operator       = "GreaterThanOrEqualToThreshold"
+      rds_cpu_alarm_description         = "CPU alarm for West_instance_01 writer"
+      enable_rds_cpu_alarm              = false     
+      rds_cpu_alarm_actions_enabled     = true
+
+      rds_connection_threshold          = 1700
+      rds_connection_alarm_config = {
+        period              = 300
+        evaluation_periods  = 2
+        datapoints_to_alarm = 2
+        statistic           = "Average"
+      }
+      rds_connection_treat_missing_data = "notBreaching"
+      rds_connection_comparison_operator= "GreaterThanOrEqualToThreshold"
+      rds_connection_alarm_description  = "Connection alarm for West_instance_01 writer"
+      enable_rds_connection_alarm       = false
+      rds_connection_alarm_actions_enabled = true
+    }
+
+
+reader = {
+      rds_role                  = "READER"
+      rds_db_cluster_identifier = "hkdev-master"
+      rds_cpu_threshold         = 65
+      rds_cpu_alarm_config = {
+        period              = 300
+        evaluation_periods  = 2
+        datapoints_to_alarm = 2
+        statistic           = "Average"
+      }
+      rds_cpu_treat_missing_data        = "missing"
+      rds_cpu_comparison_operator       = "GreaterThanThreshold"
+      rds_cpu_alarm_description         = "CPU alarm for West_instance_01 reader"
+      enable_rds_cpu_alarm              = false
+      rds_cpu_alarm_actions_enabled     = true
+
+      rds_connection_threshold          = 1600
+      rds_connection_alarm_config = {
+        period              = 300
+        evaluation_periods  = 2
+        datapoints_to_alarm = 2
+        statistic           = "Average"
+      }
+      rds_connection_treat_missing_data = "notBreaching"
+      rds_connection_comparison_operator= "GreaterThanThreshold"
+      rds_connection_alarm_description  = "Connection alarm for West_instance_01 reader"
+      enable_rds_connection_alarm       = false
+      rds_connection_alarm_actions_enabled = true
+    }
+  }
+}
+
 sqs_queues = {
   night_audit = {
     queue_name   = "hk-sqs-night-audit"
