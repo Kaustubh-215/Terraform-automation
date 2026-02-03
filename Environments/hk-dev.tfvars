@@ -9,7 +9,7 @@ rds_clusters = {
     writer = {
       rds_role                  = "WRITER"
       rds_db_cluster_identifier = "West_instance_01"
-      rds_cpu_threshold         = 60
+      rds_cpu_threshold         = 70
       rds_cpu_alarm_config = {
         period              = 300
         evaluation_periods  = 2
@@ -234,7 +234,7 @@ asg_groups = {
     cpu_alarm_actions_enabled = true
 
     # More Than Desired Count Alarm
-    more_than_desired_threshold = 1
+    more_than_desired_threshold = 3
     more_than_desired_alarm_config = {
       period              = 300
       evaluation_periods  = 1
@@ -248,7 +248,7 @@ asg_groups = {
     more_than_desired_alarm_actions_enabled = true
 
     # Less Than Desired Count Alarm
-    less_than_desired_threshold = 1
+    less_than_desired_threshold = 2
     less_than_desired_alarm_config = {
       period              = 300
       evaluation_periods  = 1
