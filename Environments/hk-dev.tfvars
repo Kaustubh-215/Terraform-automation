@@ -12,8 +12,8 @@ rds_clusters = {
       rds_cpu_threshold         = 70
       rds_cpu_alarm_config = {
         period              = 300
-        evaluation_periods  = 2
-        datapoints_to_alarm = 2
+        evaluation_periods  = 1
+        datapoints_to_alarm = 1
         statistic           = "Average"
       }
       rds_cpu_treat_missing_data        = "missing"
@@ -25,8 +25,8 @@ rds_clusters = {
       rds_connection_threshold          = 1700
       rds_connection_alarm_config = {
         period              = 300
-        evaluation_periods  = 2
-        datapoints_to_alarm = 2
+        evaluation_periods  = 1
+        datapoints_to_alarm = 1
         statistic           = "Average"
       }
       rds_connection_treat_missing_data = "notBreaching"
