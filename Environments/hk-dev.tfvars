@@ -169,14 +169,14 @@ sqs_queues = {
           metric    = "ApproximateNumberOfMessagesVisible"
           namespace = "AWS/SQS"
           stat      = "Average"
-          period    = 120
+          period    = 60
         }
         m2 = {
           id        = "m2"
           metric    = "NumberOfMessagesDeleted"
           namespace = "AWS/SQS"
           stat      = "Sum"
-          period    = 120
+          period    = 60
         }
       }
       config = {
