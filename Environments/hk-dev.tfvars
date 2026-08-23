@@ -9,7 +9,7 @@ common_sqs_metric_config = {
     metric              = "ApproximateNumberOfMessagesVisible"
     namespace           = "AWS/SQS"
     threshold           = 100
-    period              = 60
+    period              = 120
     evaluation_periods  = 1
     datapoints_to_alarm = 1
     statistic           = "Average"
@@ -169,7 +169,7 @@ sqs_queues = {
           metric    = "ApproximateNumberOfMessagesVisible"
           namespace = "AWS/SQS"
           stat      = "Average"
-          period    = 60
+          period    = 120
         }
         m2 = {
           id        = "m2"
