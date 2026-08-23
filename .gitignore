@@ -1,11 +1,46 @@
 .terraform/
-*.tfstate
-*.tfstate.backup
 *.log
 *.zip
 *.gz
 *.bak
 *.swp
-*.DS_Store
 .terraform/
 .terraform/
+cat << 'EOF' > .gitignore
+# Local .terraform cache directory (provider binaries and modules)
+.terraform/
+.terraform.lock.hcl.tmp
+
+# State files (Stores plain-text secrets and state history)
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
+.terraform.tfstate.lock.info
+
+# Variable files (Likely contains sensitive values, passwords, keys)
+*.tfvars
+*.tfvars.json
+
+# Local overrides (Used for local testing, should not be committed)
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Generated CLI plan outputs
+*.tfplan
+*tfplan*
+
+# Logs
+crash.log
+crash.*.log
+
+# CLI Configuration files
+.terraformrc
+terraform.rc
+
+# OS and IDE generated files
+.DS_Store
+.vscode/
+.idea/
+EOF

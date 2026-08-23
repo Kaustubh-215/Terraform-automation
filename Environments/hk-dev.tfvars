@@ -176,7 +176,7 @@ sqs_queues = {
           metric    = "NumberOfMessagesDeleted"
           namespace = "AWS/SQS"
           stat      = "Sum"
-          period    = 60
+          period    = 120
         }
       }
       config = {
